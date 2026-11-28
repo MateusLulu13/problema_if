@@ -1,78 +1,87 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agendamento de Horários</title>
+    <title>Agendamento</title>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="app.js"></script>
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Agendamento</h1>
 
-    <img src="images.jpg" alt="gomes">
+    <h1>Agendar atendimento</h1>
 
-    <h2>Cadastrar</h2>
-    <form>
-        <label>Aluno:</label>
-        <input type="text"><br><br>
+    <form id="cadastro">
+
+        <input type="hidden" name="id" id="id">
+
+        <label>Nome do aluno:</label>
+        <input type="text" name="aluno" id="aluno" required>
+        <br><br>
 
         <label>Professor:</label>
-        <select name="cor_escolhida" id="cores">
-            <option value="">--Selecione uma opção--</option>
-            <option value="1">Juliana Giseli da Silva Zancanaro</option>
-            <option value="2">Ederson Borges</option>
-            <option value="3">Elias Mendes Oliveira</option>
-        </select><br><br>
+        <select name="professor" id="professor" required>
+            <option value="">Selecione</option>
+            <option value="Juliana">Juliana</option>
+            <option value="Ederson">Ederson</option>
+            <option value="Elias">Elias</option>
+        </select>
+        <br><br>
 
         <label>Data:</label>
-        <input type="date"><br><br>
+        <input type="date" name="data" id="data" required>
+        <br><br>
 
-        <label>Horário:</label>
-        <select name="cor_escolhida" id="cores">
-            <option value="">--Selecione uma opção--</option>
-            <option value="1">12:50</option>
-            <option value="2">00:00</option>
-            <option value="3">08:00</option>
-        </select><br><br>
+        <label>Horário disponível:</label>
+        <select name="horario" id="horario" required>
+            <option value="">Selecione o professor</option>
+        </select>
+        <br><br>
 
-        <button type="submit">Salvar</button>
+        <button type="submit">Salvar agendamento</button>
+
     </form>
+
+    <p id="mensagem"></p>
 
     <hr>
 
-    <h2>Consultar</h2>
-    <form>
-        <label>Data:</label>
-        <input type="date">
-        <button type="submit">Buscar</button>
-    </form>
+    <h2>Agenda dos professores</h2>
 
-    <hr>
+    <label>Professor:</label>
+    <select id="filtroProfessor">
+        <option value="">Todos</option>
+        <option value="Juliana">Juliana</option>
+        <option value="Ederson">Ederson</option>
+        <option value="Elias">Elias</option>
+    </select>
 
-    <h2>Alterar</h2>
-    <form>
-        <label>ID / Agendamento:</label>
-        <input type="text"><br><br>
+    <label>Data:</label>
+    <input type="date" id="filtroData">
 
-        <label>Novo Horário:</label>
-        <select name="cor_escolhida" id="cores">
-            <option value="">--Selecione uma opção--</option>
-            <option value="1">12:50</option>
-            <option value="2">00:00</option>
-            <option value="3">08:00</option>
-        </select><br><br>
+    <button type="button" id="consultar">
+        Consultar agenda
+    </button>
 
-        <button type="submit">Atualizar</button>
-    </form>
+    <br><br>
 
-    <hr>
+    <table border="1">
 
-    <h2>Excluir</h2>
-    <form>
-        <label>ID / Agendamento:</label>
-        <input type="text"><br><br>
+        <thead>
+            <tr>
+                <th>Aluno</th>
+                <th>Professor</th>
+                <th>Data</th>
+                <th>Horário</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
 
-        <button type="submit">Excluir</button>
-    </form>
+        <tbody id="agenda"></tbody>
+
+    </table>
+
 </body>
 </html>
