@@ -1,20 +1,13 @@
-create database reforco;
-use reforco;
+CREATE DATABASE achados_perdidos;
 
-create table disponibilidade (
-id int auto_increment primary key,
-professor varchar(120),
-data_atendimento date,
-hora_inicio time,
-hora_fim time,
-ativo boolean default true
-);
+USE achados_perdidos;
 
-create table agendamentos (
-id int auto_increment primary key,
-aluno varchar(120) not null,
-professor varchar(120) not null,
-data_agendamento date not null,
-horario time not null,
-status varchar(20) default 'agendado'
+CREATE TABLE objetos (
+    id INT NOT NULL AUTO_INCREMENT,
+    nome VARCHAR(100) NOT NULL,
+    descricao VARCHAR(200) NOT NULL,
+    local VARCHAR(100) NOT NULL,
+    data_encontrado DATE NOT NULL,
+    situacao VARCHAR(50) NOT NULL,
+    PRIMARY KEY (id)
 );
